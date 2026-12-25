@@ -290,7 +290,7 @@
     try {
       var picker = Components.classes["@mozilla.org/filepicker;1"]
         .createInstance(Components.interfaces.nsIFilePicker);
-      picker.init(window, title, Components.interfaces.nsIFilePicker.modeGetFolder);
+      picker.init(window.browsingContext || window, title, Components.interfaces.nsIFilePicker.modeGetFolder);
       if (picker.appendFilters && picker.filterAll !== undefined) {
         picker.appendFilters(picker.filterAll);
       }

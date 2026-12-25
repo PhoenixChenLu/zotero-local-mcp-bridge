@@ -2,18 +2,13 @@
 
 ## Highlights
 
-- Extends the supported version range to Zotero 10.0.x, verified on Windows with Zotero 10.0.3.
-- Adds the Zotero 10 local HTTP safety header to stdio adapter requests.
-- Normalizes removed or deprecated Zotero search conditions to their Zotero 10 equivalents.
-- Fixes attachment duplicate detection so same-name files are distinguished by normalized path and content hash, and wires the duplicate-check preference into runtime behavior.
-- Preserves case-sensitive attachment paths on macOS and Linux to avoid false duplicate matches.
-- Generates automatic-update metadata from the current plugin manifest during release builds.
+- Extends plugin compatibility through Zotero 11.
+- Updates the native folder-picker fallback to pass the settings window's browsing context when available.
 
 ## Upgrade notes
 
-- Reinstall `zotero-local-mcp-bridge.xpi` and restart Zotero to enable the plugin on Zotero 10.
-- Update the npm stdio adapter to `<version>` for the Zotero 10 local HTTP request header.
-- Replace an existing Skill installation with the matching English or Chinese Skill archive for updated search-condition guidance.
+- Install the updated `zotero-local-mcp-bridge.xpi` and restart Zotero.
+- Existing MCP client configurations and npm stdio adapter installations can be kept.
 - Claude Desktop users may install the MCPB, but must still install the Zotero XPI separately.
 
 ## Release assets
@@ -30,7 +25,5 @@ The MCPB contains the Claude Desktop stdio compatibility layer, not the Zotero X
 
 - Unit tests: 95 passed.
 - TypeScript typecheck, ESLint, release asset build, and Git diff whitespace validation passed locally.
-- Windows `doctor` reached Zotero 10.0.3 through MCP 2025-06-18 and discovered all 55 tools.
-- Zotero 10.0.3 live testing passed for endpoint startup, read operations, legacy search-condition migration, dry-run planning, controlled collection creation, and recoverable collection trashing.
-- The reported same-name Markdown attachment scenario passed live dry-run validation: different files return `add`, while the existing attachment path returns `skip`.
-- Windows, macOS, and Linux CI must pass before publication. Claude Desktop MCPB installation and live Zotero validation on macOS/Linux remain pending and are not claimed as verified.
+- Windows live testing on Zotero 11.0 verified MCP initialization, discovery of all 55 tools, and a read-only collection tree request.
+- Windows, macOS, and Linux CI passed. Live Zotero testing for this release covered Windows.
